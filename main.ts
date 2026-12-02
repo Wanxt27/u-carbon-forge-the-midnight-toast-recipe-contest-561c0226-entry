@@ -55,6 +55,20 @@ function checkRecipe(text: string, where: string): void {
       throw new Error(`${where}: recipe must keep its ingredient ${ingredient}`);
     }
   }
+  // The strictest judge criterion first: exactly four pantry ingredients
+  // on one slice, never five. The ingredient line lists them comma by
+  // comma after the bread, so count its segments.
+  const ingredientLine = text.split("\n")[1] ?? "";
+  const afterBread = ingredientLine.split("sourdough, ")[1] ?? "";
+  const listed = afterBread.split(",").map((part) => part.trim());
+  if (listed.length !== 4) {
+    throw new Error(
+      `${where}: recipe must list exactly four pantry ingredients, got ${listed.length}`,
+    );
+  }
+  if (!text.includes("Done in 6 minutes")) {
+    throw new Error(`${where}: recipe must stay quick, done in 6 minutes`);
+  }
 }
 
 checkRecipe(RECIPE, "entry");
