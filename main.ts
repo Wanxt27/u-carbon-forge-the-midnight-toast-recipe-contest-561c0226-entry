@@ -69,6 +69,17 @@ function checkRecipe(text: string, where: string): void {
   if (!text.includes("Done in 6 minutes")) {
     throw new Error(`${where}: recipe must stay quick, done in 6 minutes`);
   }
+  // The recipe's shape is part of its charm: title, ingredients, method,
+  // and the eating note — four lines, each ending in a full stop.
+  const lines = text.split("\n");
+  if (lines.length !== 4) {
+    throw new Error(`${where}: recipe must be exactly four lines, got ${lines.length}`);
+  }
+  for (const line of lines.slice(1)) {
+    if (!line.endsWith(".")) {
+      throw new Error(`${where}: every recipe line must end with a full stop`);
+    }
+  }
 }
 
 checkRecipe(RECIPE, "entry");
